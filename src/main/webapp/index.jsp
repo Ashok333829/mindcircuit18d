@@ -1,311 +1,258 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevopsAshok | DevOps World</title>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevopsAshok | Cloud & DevOps Engineer</title>
   <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --heading: #f0f6fc;
+      --accent: #58a6ff;
+      --accent-green: #3fb950;
+      --muted: #8b949e;
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-      scroll-behavior: smooth;
     }
 
     body {
-      background: #f4f7fb;
-      color: #202b3c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
 
     header {
-      background: #101c35;
-      color: white;
-      padding: 20px 8%;
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 17, 23, 0.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
     }
 
-    .logo {
-      font-size: 25px;
+    .brand {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.25rem;
       font-weight: bold;
-      color: #36d6bd;
-    }
-
-    nav a {
-      color: white;
+      color: var(--heading);
       text-decoration: none;
-      margin-left: 20px;
-      font-size: 15px;
     }
 
-    nav a:hover {
-      color: #36d6bd;
+    .brand span {
+      color: var(--accent-green);
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
 
     .hero {
-      min-height: 390px;
-      background: linear-gradient(120deg, #101c35, #174d68);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      padding: 5rem 0 4rem;
       text-align: center;
-      padding: 60px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      color: var(--accent-green);
+      background: rgba(63, 185, 80, 0.1);
+      border: 1px solid rgba(63, 185, 80, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
     }
 
     .hero h1 {
-      font-size: 44px;
-      margin-bottom: 15px;
-    }
-
-    .hero h1 span {
-      color: #36d6bd;
+      font-size: 2.75rem;
+      color: var(--heading);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
     }
 
     .hero p {
-      max-width: 650px;
-      line-height: 1.7;
-      color: #dce8f3;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 1.1rem;
     }
 
-    .hero button {
-      margin-top: 25px;
-      padding: 13px 28px;
-      background: #36d6bd;
-      border: none;
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #0d1117;
+      font-weight: 600;
+      padding: 0.7rem 1.5rem;
       border-radius: 6px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 15px;
+      text-decoration: none;
+      transition: opacity 0.2s;
     }
 
-    .hero button:hover {
-      background: white;
-      transform: translateY(-2px);
+    .btn:hover {
+      opacity: 0.9;
     }
 
-    .section {
-      padding: 55px 8%;
-      text-align: center;
+    section {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
     }
 
-    .section h2 {
-      font-size: 30px;
-      margin-bottom: 12px;
+    h2 {
+      color: var(--heading);
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
     }
 
-    .section > p {
-      color: #657187;
-      margin-bottom: 30px;
-    }
-
-    .cards {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
     }
 
     .card {
-      background: white;
-      padding: 28px 20px;
-      border-radius: 12px;
-      box-shadow: 0 5px 18px #14243a12;
-      transition: 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 10px 25px #14243a20;
-    }
-
-    .card .icon {
-      font-size: 35px;
-      margin-bottom: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
     }
 
     .card h3 {
-      margin-bottom: 10px;
-      color: #174d68;
+      color: var(--heading);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
     }
 
     .card p {
-      color: #657187;
-      line-height: 1.5;
-      font-size: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
-    .workflow {
-      background: #e7f1f5;
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
     }
 
-    .contact {
-      background: #101c35;
-      color: white;
-    }
-
-    .contact p {
-      color: #dce8f3;
-      margin: 12px 0;
+    .tag {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      color: var(--accent);
     }
 
     footer {
+      border-top: 1px solid var(--border);
       text-align: center;
-      background: #0a1428;
-      color: white;
-      padding: 18px;
-      font-size: 14px;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
     }
 
     @media (max-width: 600px) {
-      header {
-        justify-content: center;
-      }
-
-      nav {
-        text-align: center;
-      }
-
-      nav a {
-        display: inline-block;
-        margin: 7px;
-      }
-
-      .hero h1 {
-        font-size: 34px;
-      }
-
-      .section {
-        padding: 40px 6%;
-      }
+      .hero h1 { font-size: 2rem; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
-
 <body>
 
   <header>
-    <div class="logo">⚙ DevopsAshok</div>
-
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#tools">Tools</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="nav">
+      <a href="#" class="brand"><span>&gt;_</span> DevopsAshok</a>
+      <nav class="nav-links">
+        <a href="#services">Focus</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <section class="hero" id="home">
-    <h1>Welcome to <span>DevopsAshok</span></h1>
-    <p>
-      Explore the world of DevOps, Cloud Computing, Automation
-      and Continuous Integration & Continuous Deployment.
-      Learn tools and understand real-time DevOps workflows.
-    </p>
-    <button onclick="showMessage()">Explore DevOps</button>
-  </section>
-
-  <section class="section" id="tools">
-    <h2>Popular DevOps Tools</h2>
-    <p>Explore the tools used in modern DevOps environments.</p>
-
-    <div class="cards">
-      <div class="card">
-        <div class="icon">🐧</div>
-        <h3>Linux</h3>
-        <p>Learn Linux commands, shell scripting and server management.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">🔧</div>
-        <h3>Git & GitHub</h3>
-        <p>Manage source code and collaborate with development teams.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">☁️</div>
-        <h3>AWS</h3>
-        <p>Build and manage cloud infrastructure using AWS services.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">🔄</div>
-        <h3>Jenkins</h3>
-        <p>Automate application builds and CI/CD pipelines.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">🐳</div>
-        <h3>Docker</h3>
-        <p>Build, package and run applications inside containers.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">☸️</div>
-        <h3>Kubernetes</h3>
-        <p>Deploy, manage and scale containerized applications.</p>
-      </div>
+  <main class="container">
+    <div class="hero">
+      <div class="badge">$ status: online &amp; automating</div>
+      <h1>Hi, I'm DevopsAshok</h1>
+      <p>Building resilient cloud infrastructure, automated CI/CD pipelines, and scalable container orchestration.</p>
+      <a href="#contact" class="btn">Get in Touch</a>
     </div>
-  </section>
 
-  <section class="section workflow" id="workflow">
-    <h2>DevOps Workflow</h2>
-    <p>A simple overview of the software delivery process.</p>
-
-    <div class="cards">
-      <div class="card">
-        <div class="icon">💻</div>
-        <h3>1. Develop</h3>
-        <p>Developers write application code.</p>
+    <section id="services">
+      <h2>Core Focus</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>CI/CD Automation</h3>
+          <p>Streamlining build, test, and deployment workflows for faster, zero-downtime releases.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud Infrastructure</h3>
+          <p>Designing secure, high-availability architectures using Infrastructure as Code.</p>
+        </div>
+        <div class="card">
+          <h3>Containers &amp; Kubernetes</h3>
+          <p>Orchestrating microservices with automated scaling, monitoring, and self-healing.</p>
+        </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div class="icon">📦</div>
-        <h3>2. Build</h3>
-        <p>Build and package the application.</p>
+    <section id="stack">
+      <h2>Tech Stack</h2>
+      <div class="tags">
+        <span class="tag">Linux</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">Ansible</span>
+        <span class="tag">Prometheus &amp; Grafana</span>
       </div>
+    </section>
 
+    <section id="contact">
+      <h2>Connect</h2>
       <div class="card">
-        <div class="icon">🧪</div>
-        <h3>3. Test</h3>
-        <p>Run automated tests and validate changes.</p>
+        <p>Interested in collaborating or discussing DevOps architecture? Reach out via email at <strong>contact@devopsashok.example.com</strong> or connect on GitHub and LinkedIn.</p>
       </div>
-
-      <div class="card">
-        <div class="icon">🚀</div>
-        <h3>4. Deploy</h3>
-        <p>Release the application to the server or cloud.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section contact" id="contact">
-    <h2>Welcome to My DevOps World!</h2>
-    <p>Learn. Practice. Automate. Deploy.</p>
-    <p>DevopsAshok | Cloud & DevOps Learning Platform</p>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    <p>© <span id="year"></span> DevopsAshok. All Rights Reserved.</p>
+    &copy; 2026 DevopsAshok. Built with clean HTML &amp; CSS.
   </footer>
-
-  <script>
-    function showMessage() {
-      alert("Welcome to DevopsAshok! Start exploring DevOps tools.");
-      document.getElementById("tools").scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
 
 </body>
 </html>
