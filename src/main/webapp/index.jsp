@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AshokDevops</title>
-<meta name="claude:search" content="AshokDevops is a one-page DevOps hub. It shows an interactive CI/CD pipeline, a tool finder by category, a learning roadmap, copyable command cheatsheets for Git, Docker, kubectl, Terraform and Linux, DORA metrics and interview questions. Cool blue-ink look with light and dark themes. Similar to a DevOps handbook or engineer portfolio.">
+<meta name="claude:search" content="AshokDevops is a one-page DevOps hub. It shows an animated network hero, a CI/CD pipeline you can run, a simulated terminal, a tool finder by category, a learning roadmap, copyable command cheatsheets for Git, Docker, kubectl, Terraform and Linux, DORA metrics and interview questions. Cool blue-ink look with light and dark themes. Similar to a DevOps handbook or engineer portfolio.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#EEF2F7;--surface:#FFFFFF;--ink:#0E2038;--muted:#51627A;--line:#CBD5E3;--accent:#2D5BFF;--accent-ink:#fff;--ok:#0A8F6E;--code:#0E2038;--codeink:#DCE7F7;--hd:rgba(238,242,247,.92);
@@ -33,7 +33,7 @@ h1 span{color:var(--accent)}
 h2{font:700 clamp(30px,5vw,46px)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 12px}
 .lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:56ch;margin:0 0 40px}
 .sub{color:var(--muted);max-width:60ch;margin:0 0 32px}
-.hero{padding-top:64px}
+.hero{padding-top:64px;position:relative;overflow:hidden;isolation:isolate}
 /* pipeline */
 .pipe{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 24px 24px}
 .track{display:flex;overflow-x:auto;position:relative;padding-bottom:6px}
@@ -85,6 +85,35 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{margin:12px 0 0;color:var(--muted)}
 footer{margin-top:96px;border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.6}
+.ch{display:inline-block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(.6em) rotate(4deg)}}
+.term{font:500 16px var(--mono);margin:-12px 0 36px;color:var(--ok);min-height:1.6em}
+.term b{color:var(--muted);font-weight:500}
+.cur{display:inline-block;width:9px;height:1.1em;background:var(--accent);vertical-align:-.2em;margin-left:3px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin:0 0 32px}
+.stats b{display:block;font:800 40px/1 var(--display);letter-spacing:-.03em}
+.stats span{color:var(--muted);font-size:15px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.panel,.pipe,.dora div,details{background-image:radial-gradient(320px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%)}
+.stage{z-index:1}
+.track::after{content:"";position:absolute;left:28px;top:19px;height:3px;background:var(--ok);width:calc((100% - 56px)*var(--p,0));transition:width .5s}
+.run{margin:0 0 18px;border:0;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:9px 20px;font:700 15px var(--body);cursor:pointer;transition:transform .15s}
+.run:hover{transform:scale(1.05)}.run:disabled{opacity:.6;cursor:progress}
+.stage.on i{animation:ping 1.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--accent)}70%,100%{box-shadow:0 0 0 14px transparent}}
+.chip,.cheat li{animation:pop .4s both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.chip{transition:transform .2s,border-color .2s}.chip:hover{transform:translateY(-3px);border-color:var(--accent)}
+nav a.act{color:var(--ink);box-shadow:0 2px 0 var(--accent)}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--accent);width:0}
+.tty{background:var(--code);color:var(--codeink);border-radius:14px;font:400 14px/1.7 var(--mono);padding:18px;height:300px;overflow-y:auto}
+.tty div{white-space:pre-wrap}.tty .pr{color:#8FA8FF}
+.tty form{display:flex;gap:8px}.tty input{flex:1;background:none;border:0;color:inherit;font:inherit;outline:none}
+.hint{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
 @media (max-width:760px){.detail{grid-template-columns:1fr}.cheat li{grid-template-columns:1fr;gap:6px}section{padding-top:64px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -92,17 +121,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <header><div class="wrap">
 <a class="logo" href="#top">Ashok<span>Devops</span></a>
-<nav aria-label="Sections"><a href="#pipeline">Pipeline</a><a href="#tools">Tools</a><a href="#cheats">Cheatsheets</a><a href="#roadmap">Roadmap</a><a href="#metrics">Metrics</a><a href="#interview">Interview</a></nav>
+<nav aria-label="Sections"><a href="#pipeline">Pipeline</a><a href="#tools">Tools</a><a href="#terminal">Terminal</a><a href="#cheats">Cheatsheets</a><a href="#roadmap">Roadmap</a><a href="#metrics">Metrics</a><a href="#interview">Interview</a></nav>
 <button id="theme" type="button" aria-label="Switch theme">Theme</button>
-</div></header>
+</div><i id="bar"></i></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
-<h1>Ashok<span>Devops</span></h1>
+<canvas id="net" aria-hidden="true"></canvas>
+<h1 id="title" aria-label="AshokDevops">Ashok<span>Devops</span></h1>
 <p class="lead">Everything between a commit and production, in one page: pipelines, tools, commands, a learning path and the metrics that show it works.</p>
+<div class="term" aria-hidden="true"><b>$</b> <span id="typed"></span><i class="cur"></i></div>
+<div class="stats" id="stats"></div>
 </div>
 <div class="wrap" id="pipeline">
 <div class="pipe">
+<button class="run" id="run" type="button">Run pipeline</button>
 <div class="track" id="track" role="tablist" aria-label="Delivery pipeline stages"></div>
 <div class="detail" aria-live="polite">
 <div><h3 id="sName"></h3><p id="sDesc"></p><div class="chips" id="sTools"></div></div>
@@ -117,6 +150,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="tabs" id="toolTabs" role="tablist"></div>
 <div class="panel" id="toolPanel"></div>
 </div></section>
+
+<section id="terminal"><div class="wrap"><h2>Try the terminal</h2><p class="sub">A simulated shell with sample output. Type a command or tap one below.</p>
+<div class="tty" id="tty"><div id="log"></div><form id="tf"><span class="pr">$</span><input id="ti" autocomplete="off" spellcheck="false" aria-label="Command"></form></div>
+<div class="hint" id="hints"></div></div></section>
 
 <section id="cheats"><div class="wrap">
 <h2>Commands worth memorising</h2>
@@ -214,20 +251,64 @@ const copy=async(text,btn)=>{let ok=false;try{await navigator.clipboard.writeTex
 /* pipeline */
 const track=$("#track");
 STAGES.forEach((s,i)=>{const b=document.createElement("button");b.className="stage";b.type="button";b.setAttribute("role","tab");b.innerHTML="<i>"+(i+1)+"</i>"+s.n;b.onclick=()=>pick(i);track.appendChild(b)});
-function pick(i){[...track.children].forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("done",j<i);b.setAttribute("aria-selected",j===i)});
- const s=STAGES[i];$("#sName").textContent=s.n;$("#sDesc").textContent=s.d;$("#sCmd").textContent=s.c;$("#sTools").innerHTML=s.t.map(x=>'<span class="chip">'+x+"</span>").join("")}
+function pick(i){track.style.setProperty("--p",i/(STAGES.length-1));[...track.children].forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("done",j<i);b.setAttribute("aria-selected",j===i)});
+ const s=STAGES[i];$("#sName").textContent=s.n;$("#sDesc").textContent=s.d;$("#sCmd").textContent=s.c;$("#sTools").innerHTML=s.t.map((x,i)=>'<span class="chip" style="--i:'+i+'">'+x+"</span>").join("")}
 pick(0);
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches){STAGES.forEach((_,i)=>setTimeout(()=>pick(i),500+i*420));setTimeout(()=>pick(0),500+STAGES.length*420+500)}
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,runB=$("#run");
+function run(){runB.disabled=true;runB.textContent="Running…";const w=reduce?0:520;STAGES.forEach((_,i)=>setTimeout(()=>pick(i),300+i*w));
+ setTimeout(()=>{[...track.children].forEach(b=>b.classList.add("done"));runB.disabled=false;runB.textContent="Deployed ✓ Run again"},300+STAGES.length*w+200)}
+runB.onclick=run;run();
 /* tabs */
 function tabs(host,keys,cb){const el=$(host);keys.forEach((k,i)=>{const b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.textContent=k;b.onclick=()=>{[...el.children].forEach(x=>x.setAttribute("aria-selected",x===b));cb(k)};el.appendChild(b);if(!i)b.click()})}
-tabs("#toolTabs",Object.keys(TOOLS),k=>{const[d,t]=TOOLS[k];$("#toolPanel").innerHTML="<p>"+d+'</p><div class="chips">'+t.split("|").map(x=>'<span class="chip">'+x+"</span>").join("")+"</div>"});
-tabs("#cheatTabs",Object.keys(CHEATS),k=>{const ul=$("#cheatList");ul.innerHTML="";CHEATS[k].forEach(([c,d])=>{const li=document.createElement("li");const b=document.createElement("button");b.type="button";b.textContent=c;b.title="Copy";b.onclick=()=>copy(c);const sp=document.createElement("span");sp.textContent=d;li.append(b,sp);ul.appendChild(li)})});
+tabs("#toolTabs",Object.keys(TOOLS),k=>{const[d,t]=TOOLS[k];$("#toolPanel").innerHTML="<p>"+d+'</p><div class="chips">'+t.split("|").map((x,i)=>'<span class="chip" style="--i:'+i+'">'+x+"</span>").join("")+"</div>"});
+tabs("#cheatTabs",Object.keys(CHEATS),k=>{const ul=$("#cheatList");ul.innerHTML="";CHEATS[k].forEach(([c,d],n)=>{const li=document.createElement("li");li.style.setProperty("--i",n);const b=document.createElement("button");b.type="button";b.textContent=c;b.title="Copy";b.onclick=()=>copy(c);const sp=document.createElement("span");sp.textContent=d;li.append(b,sp);ul.appendChild(li)})});
 document.querySelectorAll(".copy").forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent,b));
 /* theme */
 const root=document.documentElement,tb=$("#theme");
 const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
 const label=()=>tb.textContent=dark()?"Light mode":"Dark mode";label();
 tb.onclick=()=>{root.dataset.theme=dark()?"light":"dark";label()};
+/* title letters */
+(()=>{const h=$("#title");if(reduce)return;let n=0;const sp=(t,p)=>[...t].forEach(c=>{const s=document.createElement("span");s.className="ch";s.style.setProperty("--i",n++);s.setAttribute("aria-hidden","true");s.textContent=c;p.appendChild(s)});
+const acc=h.querySelector("span"),t1=h.firstChild.textContent,f=document.createDocumentFragment();h.firstChild.remove();sp(t1,f);const t2=acc.textContent;acc.textContent="";sp(t2,acc);h.prepend(f)})();
+/* typing */
+const CMDS=["terraform apply -auto-approve","kubectl rollout status deploy/app","helm upgrade --install app ./chart","docker compose up -d --build","argocd app sync production"];
+(()=>{const el=$("#typed");let i=0,j=0,d=false;(function tick(){const c=CMDS[i];if(reduce){el.textContent=c;return}
+el.textContent=c.slice(0,j);if(!d&&j<c.length)j++;else if(!d){d=true;return setTimeout(tick,1600)}else if(j>0)j--;else{d=false;i=(i+1)%CMDS.length}
+setTimeout(tick,d?25:55)})()})();
+/* stats */
+(()=>{const S=[[STAGES.length,"pipeline stages"],[Object.values(TOOLS).reduce((a,v)=>a+v[1].split("|").length,0),"tools covered"],[Object.values(CHEATS).reduce((a,v)=>a+v.length,0),"commands to copy"],[document.querySelectorAll(".road li").length,"roadmap steps"]];
+const host=$("#stats");S.forEach(([n,l])=>{const d=document.createElement("div");d.innerHTML="<b>0</b><span>"+l+"</span>";host.appendChild(d);const b=d.firstChild;let t0;const f=t=>{t0=t0||t;const p=Math.min((t-t0)/1200,1);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};reduce?b.textContent=n:requestAnimationFrame(f)})})();
+/* reveal, spotlight, progress */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll("main section:not(.hero) .wrap > *, .dora div, details").forEach(e=>{e.classList.add("rv");io.observe(e)});
+document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest(".panel,.pipe,.dora div,details");if(t){const r=t.getBoundingClientRect();t.style.setProperty("--mx",e.clientX-r.left+"px");t.style.setProperty("--my",e.clientY-r.top+"px")}});
+const bar=$("#bar"),links=[...document.querySelectorAll("nav a")];
+addEventListener("scroll",()=>{const h=root.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%";let cur="";document.querySelectorAll("main section[id]").forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=s.id});links.forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+cur))},{passive:true});
+/* network background */
+(()=>{const c=$("#net"),x=c.getContext("2d"),hero=c.closest(".hero");let W,H,P=[],m={x:-1e3,y:-1e3};
+function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=Array.from({length:Math.min(70,Math.floor(W/16))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+size();addEventListener("resize",size);hero.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+function f(){x.clearRect(0,0,W,H);const k=getComputedStyle(root).getPropertyValue("--accent").trim();x.fillStyle=k;x.strokeStyle=k;
+P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+const dx=p.x-m.x,dy=p.y-m.y,dm=Math.hypot(dx,dy)||1;if(dm<120){p.x+=dx/dm*1.5;p.y+=dy/dm*1.5}
+x.globalAlpha=.8;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();
+for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){x.globalAlpha=(1-d/130)*.5;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+if(!reduce)requestAnimationFrame(f)}
+f()})();
+/* terminal */
+(()=>{const log=$("#log"),inp=$("#ti"),tty=$("#tty");
+const OUT={"docker ps":"CONTAINER ID  IMAGE       STATUS      PORTS\n3f2a9c1d      nginx:1.27  Up 2 hours  0.0.0.0:80->80/tcp\n8b41e07a      redis:7     Up 2 hours  6379/tcp",
+"kubectl get pods":"NAME                  READY  STATUS   RESTARTS  AGE\napp-7d9c6b5f4-x2k9p   1/1    Running  0         3h\napp-7d9c6b5f4-m8q4z   1/1    Running  0         3h\nredis-0               1/1    Running  0         2d",
+"terraform plan":"Plan: 2 to add, 1 to change, 0 to destroy.\n  + aws_instance.web\n  + aws_security_group.web\n  ~ aws_s3_bucket.logs",
+"git status":"On branch main\nYour branch is up to date with 'origin/main'.\nnothing to commit, working tree clean",
+"helm ls":"NAME  NAMESPACE  REVISION  STATUS    CHART      APP VERSION\napp   prod       7         deployed  app-1.4.0  1.4.0",
+uptime:" 10:42:07 up 14 days, 3:21, 1 user, load average: 0.12, 0.18, 0.15"};
+const add=(t,c)=>{const d=document.createElement("div");if(c)d.className=c;d.textContent=t;log.appendChild(d);tty.scrollTop=tty.scrollHeight};
+function exec(v){v=v.trim();if(!v)return;add("$ "+v,"pr");if(v==="clear"){log.innerHTML="";return}add(v==="help"?"Try: "+Object.keys(OUT).join(", ")+", clear":OUT[v]||v.split(" ")[0]+": command not found. Type help.")}
+add("Welcome to the AshokDevops sandbox. Type help to list commands.");
+$("#tf").onsubmit=e=>{e.preventDefault();exec(inp.value);inp.value=""};
+Object.keys(OUT).forEach(k=>{const b=document.createElement("button");b.className="tab";b.type="button";b.textContent=k;b.onclick=()=>exec(k);$("#hints").appendChild(b)})})();
 </script>
 </body>
 </html>
