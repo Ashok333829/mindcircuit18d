@@ -1,0 +1,32 @@
+pipeline{
+    agent any
+    
+    stages{
+        stage('Git checkout'){
+            steps{
+                echo 'Cloning the git project repo'
+                git branch: 'main', 
+                credentialsId: 'tomcat', 
+                url: 'https://github.com/Ashok333829/mindcircuit18d.git'
+            }
+        }
+        stage('Build Artifact'){
+            steps{
+                echo 'Build the mvn artifact'
+                sh 'mvn clean install'
+            }
+        }
+        stage('Deploy'){
+            steps{
+                echo 'Deploy the war in to the tomcat server'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '',
+                credentialsId: 'tomcat',
+                path: '', 
+                url: 'http://50.17.34.157:8090/')],
+                contextPath: 'jenkins-path',
+                onFailure: false, 
+                war: '"**/*.war"'
+            }
+        }
+    }
+}
