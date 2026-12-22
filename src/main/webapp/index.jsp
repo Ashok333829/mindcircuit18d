@@ -1,430 +1,369 @@
-
-Conversation with Gemini
-hey give me a static webpage html css code in a file apperance should be blue and red theam haveing a animated devops emojis and tickkerings .
-
-Your HTML file is ready
-
-HTML icon
-devops_hub
- HTML 
-Here is what is included in devops_hub.html (all pure HTML and CSS, no JavaScript required):
-
-Blue & Red Theme: Dark navy background with radial blue and red glows, alternating blue/red accented cards, and gradient borders.
-
-Animated DevOps Emojis:
-
-⚙️ Spinning continuously (CI/CD Automation)
-
-🚀 Floating/rocketing (Fast Deployments)
-
-🐳 Bouncing gently (Containers)
-
-⏱️ Ticking back and forth in steps (Live Monitoring)
-
-Tickers & Ticking Effects: Dual scrolling top and bottom marquee tickers with DevOps status updates, a ticking red status pulse dot, blinking SYNCING... indicator, and an animated blue-to-red progress bar.
-
-Open the file directly in any web browser to view it.
-
-
-Convert to PDF
-
-
-
-
-
-
-Gemini is AI and can make mistakes.
-
-Convert chat to PDF
-Convert chat to PDF
-Open this chat in Acrobat
-Analyzing
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DevOps Pulse — Blue & Red Edition</title>
-  <style>
-    :root {
-      --bg-dark: #070b18;
-      --bg-panel: #0f172a;
-      --blue-primary: #2563eb;
-      --blue-glow: #3b82f6;
-      --red-primary: #dc2626;
-      --red-glow: #ef4444;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOpsAshokWorld</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #07152f;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+header {
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #091d40;
+    border-bottom: 2px solid #ff304f;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ff405d;
+}
+
+.logo span {
+    color: #36aaff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff405d;
+}
+
+/* Hero */
+.hero {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg,#07152f,#123f83,#7b102c);
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+.hero h1 span {
+    color: #ff405d;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.hero button {
+    margin-top: 30px;
+    padding: 14px 30px;
+    background: #ff304f;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.hero button:hover {
+    background: #167bff;
+    transform: scale(1.08);
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #168bff; }
+    to { text-shadow: 0 0 25px #ff304f; }
+}
+
+/* Moving ticker */
+.ticker {
+    background: #ff304f;
+    padding: 15px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ticker-content {
+    display: inline-block;
+    animation: ticker 22s linear infinite;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+@keyframes ticker {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+}
+
+/* Floating emojis */
+.floating {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 35px 10px;
+    background: #091d40;
+}
+
+.emoji {
+    font-size: 42px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.emoji:nth-child(even) {
+    animation-delay: 1s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+/* Tools */
+.tools {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.tools h2 {
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.tools h2 span {
+    color: #ff405d;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg,#102d5b,#39172e);
+    padding: 30px 20px;
+    border: 1px solid #287dff;
+    border-radius: 15px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: #ff304f;
+    box-shadow: 0 0 25px #ff304f66;
+}
+
+.card h3 {
+    color: #48aaff;
+    margin: 15px 0;
+}
+
+.card p {
+    color: #d2d9eb;
+    line-height: 1.6;
+}
+
+.card .icon {
+    font-size: 45px;
+}
+
+/* DevOps workflow */
+.workflow {
+    background: #0b2045;
+    padding: 55px 15px;
+    text-align: center;
+}
+
+.workflow h2 {
+    margin-bottom: 30px;
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.step {
+    padding: 17px 22px;
+    background: #152f60;
+    border: 1px solid #ff405d;
+    border-radius: 10px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { box-shadow: 0 0 15px #168bff; }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #050e20;
+    color: #aaa;
+}
+
+footer span {
+    color: #ff405d;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
     }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.25), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(220, 38, 38, 0.22), transparent 40%),
-        var(--bg-dark);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top & Bottom Scrolling Ticker */
-    .ticker-wrap {
-      width: 100%;
-      overflow: hidden;
-      background: linear-gradient(90deg, var(--blue-primary), #1e1b4b, var(--red-primary));
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 10px 0;
-      white-space: nowrap;
-      position: relative;
-      z-index: 10;
-    }
-
-    .ticker-wrap.bottom {
-      margin-top: auto;
-      background: linear-gradient(90deg, var(--red-primary), #1e1b4b, var(--blue-primary));
-    }
-
-    .ticker {
-      display: inline-block;
-      animation: ticker-scroll 22s linear infinite;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      font-size: 0.95rem;
-    }
-
-    .ticker.reverse {
-      animation: ticker-scroll-reverse 26s linear infinite;
-    }
-
-    .ticker span {
-      display: inline-block;
-      margin: 0 28px;
-    }
-
-    @keyframes ticker-scroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    @keyframes ticker-scroll-reverse {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(0); }
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1100px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 50px 24px 60px;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: rgba(37, 99, 235, 0.15);
-      border: 1px solid rgba(59, 130, 246, 0.5);
-      color: #93c5fd;
-      margin-bottom: 20px;
-    }
-
-    .pulse-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--red-glow);
-      box-shadow: 0 0 12px var(--red-glow);
-      animation: tick-pulse 1s steps(2, start) infinite;
-    }
-
-    @keyframes tick-pulse {
-      0%, 100% { opacity: 1; transform: scale(1.15); }
-      50% { opacity: 0.35; transform: scale(0.85); }
-    }
-
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 16px;
-      background: linear-gradient(90deg, #60a5fa, #ffffff, #f87171);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      max-width: 640px;
-      margin: 0 auto 44px;
-      line-height: 1.6;
-    }
-
-    /* Animated Emoji Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-      margin-bottom: 48px;
-    }
-
-    .card {
-      background: rgba(15, 23, 42, 0.85);
-      border-radius: 16px;
-      padding: 28px 20px;
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card.red-accent {
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--blue-glow);
-      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.25);
-    }
-
-    .card.red-accent:hover {
-      border-color: var(--red-glow);
-      box-shadow: 0 14px 36px rgba(220, 38, 38, 0.25);
-    }
-
-    .emoji {
-      font-size: 3rem;
-      display: inline-block;
-      margin-bottom: 14px;
-    }
-
-    /* Individual DevOps Emoji Animations */
-    .anim-spin {
-      animation: spin 4s linear infinite;
-    }
-    .anim-rocket {
-      animation: float-rocket 2.2s ease-in-out infinite;
-    }
-    .anim-tick {
-      animation: tick-tock 1s steps(2, start) infinite;
-    }
-    .anim-bounce {
-      animation: bounce 1.8s ease-in-out infinite;
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes float-rocket {
-      0%, 100% { transform: translateY(0) rotate(-6deg); }
-      50% { transform: translateY(-12px) rotate(6deg); }
-    }
-
-    @keyframes tick-tock {
-      0% { transform: rotate(-12deg) scale(1); }
-      50% { transform: rotate(12deg) scale(1.1); }
-      100% { transform: rotate(-12deg) scale(1); }
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-10px) scale(1.08); }
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-      color: var(--text-main);
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .status-pill {
-      display: inline-block;
-      margin-top: 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      letter-spacing: 0.6px;
-    }
-
-    .card.red-accent .status-pill {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-    }
-
-    /* Animated Pipeline Progress Bar */
-    .pipeline-box {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 22px 24px;
-      text-align: left;
-    }
-
-    .pipeline-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .blink-text {
-      color: #f87171;
-      animation: blink 1.2s steps(2, start) infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 12px;
-      background: #1e293b;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 45%;
-      background: linear-gradient(90deg, var(--blue-primary), var(--red-primary), var(--blue-glow));
-      background-size: 200% 100%;
-      border-radius: 999px;
-      animation: progress-slide 3.2s ease-in-out infinite;
-    }
-
-    @keyframes progress-slide {
-      0% { width: 15%; background-position: 0% 50%; }
-      50% { width: 88%; background-position: 100% 50%; }
-      100% { width: 15%; background-position: 0% 50%; }
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
 
-  <!-- Top Scrolling Ticker -->
-  <div class="ticker-wrap">
-    <div class="ticker">
-      <span>🚀 BUILD #402 PASSED</span>
-      <span>🐳 DOCKER IMAGE PUSHED</span>
-      <span>☸️ K8S PODS HEALTHY</span>
-      <span>⚙️ CI/CD PIPELINE TICKING</span>
-      <span>🔥 ZERO DOWNTIME DEPLOY</span>
-      <span>🛡️ SECURITY SCAN: OK</span>
-      <span>🚀 BUILD #402 PASSED</span>
-      <span>🐳 DOCKER IMAGE PUSHED</span>
-      <span>☸️ K8S PODS HEALTHY</span>
-      <span>⚙️ CI/CD PIPELINE TICKING</span>
-      <span>🔥 ZERO DOWNTIME DEPLOY</span>
-      <span>🛡️ SECURITY SCAN: OK</span>
-    </div>
-  </div>
+<header>
+    <div class="logo">🚀 DevOps<span>Ashok</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#tools">Tools</a>
+        <a href="#workflow">Workflow</a>
+    </nav>
+</header>
 
-  <!-- Main Content -->
-  <main class="container">
-    <div class="badge">
-      <span class="pulse-dot"></span>
-      <span>DEVOPS STATUS: LIVE &amp; TICKING</span>
-    </div>
-
-    <h1>Blue &amp; Red DevOps Hub</h1>
-    <p class="subtitle">
-      A static HTML &amp; CSS showcase featuring a dual-tone blue and red theme,
-      animated DevOps emojis, ticking status indicators, and smooth scrolling tickers.
+<section class="hero" id="home">
+    <h1>Welcome To <span>DevOps World</span> 🚀</h1>
+    <p>
+        Automate Everything. Deploy Anything.
+        Build the Future with AWS, Linux, Docker,
+        Kubernetes, Jenkins and DevOps Technologies.
     </p>
+    <button onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">
+        Explore DevOps ⚡
+    </button>
+</section>
 
-    <section class="grid">
-      <div class="card">
-        <span class="emoji anim-spin">⚙️</span>
-        <h3>CI/CD Automation</h3>
-        <p>Continuous integration and delivery pipelines running smoothly around the clock.</p>
-        <span class="status-pill">RUNNING</span>
-      </div>
-
-      <div class="card red-accent">
-        <span class="emoji anim-rocket">🚀</span>
-        <h3>Fast Deployments</h3>
-        <p>Automated rollouts shipping updates to production with rapid blue-green switching.</p>
-        <span class="status-pill">DEPLOYED</span>
-      </div>
-
-      <div class="card">
-        <span class="emoji anim-bounce">🐳</span>
-        <h3>Containers</h3>
-        <p>Lightweight, reproducible Docker images orchestrated across cluster nodes.</p>
-        <span class="status-pill">HEALTHY</span>
-      </div>
-
-      <div class="card red-accent">
-        <span class="emoji anim-tick">⏱️</span>
-        <h3>Live Monitoring</h3>
-        <p>Real-time health checks and ticking heartbeats keeping alerts sharp and visible.</p>
-        <span class="status-pill">TICKING</span>
-      </div>
-    </section>
-
-    <section class="pipeline-box">
-      <div class="pipeline-header">
-        <span>☸️ Cluster Sync Progress</span>
-        <span class="blink-text">● SYNCING...</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-bar"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom Scrolling Ticker -->
-  <div class="ticker-wrap bottom">
-    <div class="ticker reverse">
-      <span>⏱️ UPTIME: 99.99%</span>
-      <span>🔧 TERRAFORM APPLIED</span>
-      <span>📦 ARTIFACTS CACHED</span>
-      <span>🚨 ALERTS: 0 CRITICAL</span>
-      <span>🔄 AUTO-SCALING ACTIVE</span>
-      <span>⚡ LATENCY: 18ms</span>
-      <span>⏱️ UPTIME: 99.99%</span>
-      <span>🔧 TERRAFORM APPLIED</span>
-      <span>📦 ARTIFACTS CACHED</span>
-      <span>🚨 ALERTS: 0 CRITICAL</span>
-      <span>🔄 AUTO-SCALING ACTIVE</span>
-      <span>⚡ LATENCY: 18ms</span>
+<div class="ticker">
+    <div class="ticker-content">
+        🚀 DEVOPS ENGINEERING &nbsp; | &nbsp;
+        ☁️ AWS CLOUD &nbsp; | &nbsp;
+        🐳 DOCKER &nbsp; | &nbsp;
+        ☸️ KUBERNETES &nbsp; | &nbsp;
+        🔧 JENKINS CI/CD &nbsp; | &nbsp;
+        🐧 LINUX &nbsp; | &nbsp;
+        💻 GIT & GITHUB &nbsp; | &nbsp;
+        🏗️ TERRAFORM &nbsp; | &nbsp;
+        🔥 AUTOMATION IS THE FUTURE!
     </div>
-  </div>
+</div>
+
+<div class="floating">
+    <div class="emoji">🚀</div>
+    <div class="emoji">☁️</div>
+    <div class="emoji">🐳</div>
+    <div class="emoji">⚙️</div>
+    <div class="emoji">🐧</div>
+    <div class="emoji">☸️</div>
+    <div class="emoji">🔥</div>
+    <div class="emoji">💻</div>
+</div>
+
+<section class="tools" id="tools">
+    <h2>My DevOps <span>Technologies</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">☁️</div>
+            <h3>AWS Cloud</h3>
+            <p>EC2, S3, IAM, VPC, Load Balancer and CloudFront.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🐧</div>
+            <h3>Linux</h3>
+            <p>Linux administration, shell scripting and server management.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🐳</div>
+            <h3>Docker</h3>
+            <p>Containerization, Docker images and container management.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">☸️</div>
+            <h3>Kubernetes</h3>
+            <p>Container orchestration, deployments and scaling.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔧</div>
+            <h3>Jenkins</h3>
+            <p>CI/CD pipelines and automated application deployment.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏗️</div>
+            <h3>Terraform</h3>
+            <p>Infrastructure as Code and cloud provisioning.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="workflow" id="workflow">
+    <h2>⚡ DevOps CI/CD Workflow ⚡</h2>
+
+    <div class="steps">
+        <div class="step">👨‍💻 Developer</div>
+        ➜
+        <div class="step">🐙 GitHub</div>
+        ➜
+        <div class="step">🔧 Jenkins</div>
+        ➜
+        <div class="step">🐳 Docker</div>
+        ➜
+        <div class="step">☸️ Kubernetes</div>
+        ➜
+        <div class="step">🚀 Production</div>
+    </div>
+</section>
+
+<footer>
+    <p>🚀 Built with ❤️ by <span>DevOpsAshok</span></p>
+    <p>© 2026 DevOps World | Learn • Automate • Deploy</p>
+</footer>
 
 </body>
 </html>
-devops_hub.html
-Displaying devops_hub.html.
