@@ -4,267 +4,332 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AshokDevops | Engineering World</title>
+<title>AshokDevops Hospital | Healthcare</title>
 
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
   scroll-behavior: smooth;
+  font-family: 'Segoe UI', sans-serif;
 }
 
 body {
-  background: #061326;
-  color: white;
-  overflow-x: hidden;
+  background: #f4f9ff;
+  color: #18324b;
 }
 
 header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 18px 7%;
-  background: rgba(3,15,35,.95);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #164b85;
+  box-shadow: 0 3px 15px #00000012;
 }
 
 .logo {
-  font-size: 27px;
+  font-size: 25px;
   font-weight: bold;
-  color: #36a9ff;
+  color: #0879ce;
 }
 
-.logo span { color: #ff4545; }
+.logo span { color: #ef4444; }
+
+nav {
+  display: flex;
+  gap: 25px;
+}
 
 nav a {
-  color: white;
   text-decoration: none;
-  margin-left: 22px;
-  font-size: 14px;
+  color: #263e55;
+  font-weight: 600;
   transition: .3s;
 }
 
-nav a:hover { color: #36a9ff; }
+nav a:hover { color: #0785df; }
+
+.menu {
+  display: none;
+  font-size: 27px;
+  cursor: pointer;
+}
 
 .hero {
   min-height: 570px;
-  padding: 100px 8%;
+  padding: 90px 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
-  background:
-    radial-gradient(circle at 80% 40%, #123f78 0%, transparent 35%),
-    linear-gradient(120deg,#061326,#0a2850);
+  gap: 35px;
+  background: linear-gradient(120deg,#e4f5ff,#f7fbff);
 }
 
-.hero-content { max-width: 650px; }
+.hero-content { max-width: 550px; }
 
 .hero h1 {
-  font-size: clamp(42px,6vw,70px);
+  font-size: clamp(38px,5vw,60px);
   line-height: 1.15;
+  margin: 20px 0;
+  color: #123d64;
 }
 
-.hero h1 span { color: #36a9ff; }
+.hero h1 span { color: #0785df; }
 
 .hero p {
-  margin: 25px 0;
-  color: #b8cce5;
+  color: #60768a;
+  font-size: 17px;
   line-height: 1.8;
+}
+
+.tag {
+  color: #0785df;
+  font-weight: bold;
 }
 
 .btn {
   display: inline-block;
   padding: 14px 25px;
-  background: #0879e8;
+  margin-top: 25px;
+  border-radius: 8px;
+  background: #087fd2;
   color: white;
   text-decoration: none;
-  border-radius: 7px;
-  margin: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
   transition: .3s;
 }
 
 .btn:hover {
-  background: #ff4545;
-  transform: translateY(-5px);
+  background: #ef4444;
+  transform: translateY(-4px);
 }
 
-.hero-art {
-  font-size: 130px;
-  animation: float 3s ease-in-out infinite;
-  filter: drop-shadow(0 0 25px #168cff);
+.hero img {
+  width: 48%;
+  max-width: 580px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px #174e7525;
+  animation: float 4s infinite ease-in-out;
 }
 
 @keyframes float {
-  50% { transform: translateY(-25px) rotate(5deg); }
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
 }
 
 section { padding: 75px 7%; }
 
 .heading {
   text-align: center;
-  font-size: 35px;
   margin-bottom: 40px;
 }
 
-.heading span { color: #36a9ff; }
+.heading h2 {
+  font-size: 35px;
+  color: #123d64;
+}
 
-.tools {
+.heading p {
+  color: #71869a;
+  margin-top: 10px;
+}
+
+.services {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
-  gap: 20px;
-}
-
-.tool {
-  background: linear-gradient(145deg,#102a4c,#07172d);
-  padding: 27px 15px;
-  text-align: center;
-  border: 1px solid #164b85;
-  border-radius: 14px;
-  transition: .4s;
-  cursor: pointer;
-}
-
-.tool:hover {
-  transform: translateY(-12px) scale(1.04);
-  border-color: #36a9ff;
-  box-shadow: 0 0 25px #0879e855;
-}
-
-.tool .emoji {
-  display: block;
-  font-size: 48px;
-  margin-bottom: 15px;
-  animation: bounce 2s infinite;
-}
-
-.tool:nth-child(even) .emoji {
-  animation-delay: .5s;
-}
-
-@keyframes bounce {
-  50% { transform: translateY(-8px) rotate(5deg); }
-}
-
-.tool h3 { color: #42b4ff; }
-.tool p { color: #b9c9df; font-size: 13px; margin-top: 10px; }
-
-.pipeline {
-  background: #091d38;
-  border-radius: 15px;
-  padding: 35px 15px;
-  border: 1px solid #164b85;
-}
-
-.flow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 13px;
-}
-
-.step {
-  background: #102f55;
-  border: 1px solid #299aff;
-  padding: 18px;
-  min-width: 115px;
-  border-radius: 10px;
-  text-align: center;
-  animation: glow 2s infinite alternate;
-}
-
-@keyframes glow {
-  to { box-shadow: 0 0 18px #168cff; }
-}
-
-.arrow { color: #ff5555; font-size: 25px; }
-
-.about {
-  text-align: center;
-  max-width: 850px;
-  margin: auto;
-  color: #c1d1e6;
-  line-height: 1.9;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
 }
 
 .card {
-  padding: 25px;
-  background: #102746;
-  border-radius: 12px;
-  border-left: 4px solid #168cff;
+  background: white;
+  padding: 30px 22px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 25px #174e7510;
+  transition: .4s;
+  border-bottom: 3px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: #087fd2;
+  box-shadow: 0 15px 35px #087fd220;
+}
+
+.card .icon { font-size: 43px; }
+
+.card h3 {
+  margin: 17px 0 10px;
+  color: #087fd2;
+}
+
+.card p {
+  color: #71869a;
+  line-height: 1.6;
+}
+
+.about {
+  background: #e8f5ff;
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+.about img {
+  width: 45%;
+  border-radius: 20px;
+}
+
+.about-content h2 {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  color: #60768a;
+  line-height: 1.8;
+}
+
+.doctors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
+}
+
+.doctor {
+  background: white;
+  text-align: center;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #00000010;
   transition: .3s;
 }
 
-.card:hover { transform: translateY(-8px); }
-.card h3 { color: #42b4ff; margin-bottom: 12px; }
-.card p { color: #bdcde0; line-height: 1.7; }
+.doctor:hover { transform: scale(1.035); }
 
-.terminal {
-  background: #020a13;
-  border: 1px solid #1479c9;
-  border-radius: 12px;
-  padding: 25px;
-  color: #4bff9b;
-  max-width: 800px;
-  margin: auto;
-  line-height: 2;
-  box-shadow: 0 0 20px #168cff33;
+.doctor img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
 }
 
-.terminal span { color: #36a9ff; }
+.doctor h3 { margin: 15px 0 5px; }
 
-.contact {
+.doctor p {
+  color: #0785df;
+  padding-bottom: 20px;
+}
+
+.appointment {
+  background: linear-gradient(120deg,#087fd2,#07528e);
+  color: white;
+}
+
+.appointment .heading h2,
+.appointment .heading p { color: white; }
+
+form {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px;
+  background: white;
+  border-radius: 15px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+form input, form select, form textarea {
+  padding: 14px;
+  width: 100%;
+  border: 1px solid #d5e1ed;
+  border-radius: 7px;
+  outline: none;
+  font-size: 15px;
+}
+
+form input:focus, form select:focus,
+form textarea:focus { border-color: #0785df; }
+
+form textarea {
+  grid-column: 1/-1;
+  resize: vertical;
+}
+
+form button {
+  grid-column: 1/-1;
+  margin-top: 0;
+}
+
+.emergency {
+  background: #fff0f0;
   text-align: center;
-  background: linear-gradient(120deg,#0a2850,#061326);
+}
+
+.emergency h2 { color: #e53935; }
+
+.emergency p {
+  margin-top: 15px;
+  color: #65788a;
+}
+
+.emergency a {
+  color: #e53935;
+  font-size: 27px;
+  font-weight: bold;
+  text-decoration: none;
 }
 
 footer {
-  background: #020a13;
+  background: #102f4b;
+  color: white;
+  padding: 45px 7%;
   text-align: center;
-  padding: 25px;
-  color: #8caacb;
 }
 
-.ticker {
-  overflow: hidden;
-  background: #0879e8;
-  padding: 13px;
-  white-space: nowrap;
+footer p {
+  color: #b7c8d8;
+  margin-top: 12px;
 }
 
-.ticker div {
-  display: inline-block;
-  animation: ticker 24s linear infinite;
+footer .logo { color: white; }
+
+@media(max-width:850px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    padding: 25px;
+    box-shadow: 0 8px 15px #00000015;
+  }
+
+  nav.active { display: flex; }
+  .menu { display: block; }
+
+  .hero, .about {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero img, .about img { width: 100%; }
 }
 
-@keyframes ticker {
-  from { transform: translateX(100%); }
-  to { transform: translateX(-100%); }
-}
-
-#clock {
-  color: #42b4ff;
-  font-size: 13px;
-}
-
-@media(max-width:700px) {
-  header { flex-direction: column; gap: 15px; }
-  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  nav a { margin: 0; }
-  .hero { flex-direction: column; text-align: center; padding: 75px 6%; }
-  .hero-art { font-size: 95px; }
+@media(max-width:550px) {
+  form { grid-template-columns: 1fr; padding: 22px; }
+  form textarea, form button { grid-column: 1; }
+  section { padding: 55px 5%; }
 }
 </style>
 </head>
@@ -272,162 +337,184 @@ footer {
 <body>
 
 <header>
-  <div class="logo">⚡ Ashok<span>Devops</span></div>
-  <nav>
+  <div class="logo">Ashok<span>Devops</span> Hospital 🏥</div>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+  <nav id="navbar">
     <a href="#home">Home</a>
-    <a href="#tools">Tools</a>
-    <a href="#pipeline">Pipeline</a>
     <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#services">Services</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#appointment">Appointment</a>
   </nav>
 </header>
 
-<div class="ticker">
-  <div>
-    🚀 DEVOPS ENGINEERING &nbsp; ⚙️ CI/CD AUTOMATION &nbsp;
-    ☁️ AWS CLOUD &nbsp; 🐳 DOCKER &nbsp; ☸️ KUBERNETES &nbsp;
-    🔥 JENKINS &nbsp; 📊 MONITORING &nbsp; 🚀 CONTINUOUS DEPLOYMENT
-  </div>
-</div>
-
-<div id="home" class="hero">
+<div class="hero" id="home">
   <div class="hero-content">
-    <h1>Welcome to <span>AshokDevops</span></h1>
+    <span class="tag">❤ YOUR HEALTH IS OUR PRIORITY</span>
+    <h1>Care That Makes You <span>Feel Better</span></h1>
     <p>
-      Explore the world of DevOps Engineering.
-      Automate deployments, manage cloud infrastructure,
-      build CI/CD pipelines and transform development
-      into production with modern DevOps technologies.
+      Welcome to AshokDevops Hospital. We provide quality
+      healthcare, advanced medical facilities and compassionate
+      care for every patient.
     </p>
-    <a href="#tools" class="btn">Explore DevOps Tools</a>
-    <a href="#pipeline" class="btn">View Workflow</a>
-    <p id="clock"></p>
+    <a href="#appointment" class="btn">Book Appointment →</a>
   </div>
-  <div class="hero-art">⚙️</div>
+
+  <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1000"
+       alt="Modern hospital">
 </div>
 
-<section id="tools">
-  <h2 class="heading">🚀 DevOps <span>Tools & Technologies</span></h2>
-  <div class="tools">
+<section id="about" class="about">
+  <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
+       alt="Healthcare professionals">
 
-    <div class="tool"><span class="emoji">🐧</span><h3>Linux</h3><p>OS administration and shell scripting</p></div>
-    <div class="tool"><span class="emoji">🔀</span><h3>Git</h3><p>Version control and source management</p></div>
-    <div class="tool"><span class="emoji">🐙</span><h3>GitHub</h3><p>Repository and collaboration</p></div>
-    <div class="tool"><span class="emoji">☁️</span><h3>AWS</h3><p>Cloud infrastructure and services</p></div>
-    <div class="tool"><span class="emoji">🔧</span><h3>Jenkins</h3><p>CI/CD pipeline automation</p></div>
-    <div class="tool"><span class="emoji">📦</span><h3>Maven</h3><p>Build and dependency management</p></div>
-    <div class="tool"><span class="emoji">🐳</span><h3>Docker</h3><p>Containerization technology</p></div>
-    <div class="tool"><span class="emoji">☸️</span><h3>Kubernetes</h3><p>Container orchestration</p></div>
-    <div class="tool"><span class="emoji">🏗️</span><h3>Terraform</h3><p>Infrastructure as Code</p></div>
-    <div class="tool"><span class="emoji">📊</span><h3>Prometheus</h3><p>Monitoring and metrics</p></div>
-    <div class="tool"><span class="emoji">📈</span><h3>Grafana</h3><p>Dashboards and visualization</p></div>
-    <div class="tool"><span class="emoji">🔍</span><h3>SonarQube</h3><p>Code quality analysis</p></div>
-    <div class="tool"><span class="emoji">🗂️</span><h3>JFrog</h3><p>Artifact management</p></div>
-    <div class="tool"><span class="emoji">🌐</span><h3>Apache</h3><p>Web server deployment</p></div>
-    <div class="tool"><span class="emoji">🔒</span><h3>Security</h3><p>DevSecOps practices</p></div>
-    <div class="tool"><span class="emoji">📜</span><h3>Ansible</h3><p>Configuration automation</p></div>
-
+  <div class="about-content">
+    <span class="tag">ABOUT OUR HOSPITAL</span>
+    <h2>Healthcare With Trust & Technology</h2>
+    <p>
+      AshokDevops Hospital is designed around patient-focused
+      healthcare. Our goal is to combine modern medical technology,
+      professional healthcare teams and a welcoming environment.
+    </p>
+    <a href="#services" class="btn">Explore Services</a>
   </div>
 </section>
 
-<section id="pipeline">
-  <h2 class="heading">⚡ CI/CD <span>Pipeline Workflow</span></h2>
-  <div class="pipeline">
-    <div class="flow">
-      <div class="step">👨‍💻<br>Developer</div>
-      <div class="arrow">➜</div>
-      <div class="step">🐙<br>GitHub</div>
-      <div class="arrow">➜</div>
-      <div class="step">🔧<br>Jenkins</div>
-      <div class="arrow">➜</div>
-      <div class="step">📦<br>Maven</div>
-      <div class="arrow">➜</div>
-      <div class="step">🔍<br>SonarQube</div>
-      <div class="arrow">➜</div>
-      <div class="step">🐳<br>Docker</div>
-      <div class="arrow">➜</div>
-      <div class="step">☸️<br>Kubernetes</div>
-      <div class="arrow">➜</div>
-      <div class="step">🚀<br>Production</div>
+<section id="services">
+  <div class="heading">
+    <h2>Our Medical Services</h2>
+    <p>Complete healthcare solutions under one roof.</p>
+  </div>
+
+  <div class="services">
+    <div class="card">
+      <div class="icon">❤️</div>
+      <h3>Cardiology</h3>
+      <p>Heart health consultations and cardiac care services.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Neurology</h3>
+      <p>Diagnosis and treatment of neurological conditions.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🦷</div>
+      <h3>Dental Care</h3>
+      <p>Complete dental checkups and oral healthcare.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">👶</div>
+      <h3>Pediatrics</h3>
+      <p>Specialized healthcare for infants and children.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🩺</div>
+      <h3>General Medicine</h3>
+      <p>Regular checkups and general medical consultations.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🚑</div>
+      <h3>Emergency Care</h3>
+      <p>Emergency assessment and urgent medical assistance.</p>
     </div>
   </div>
 </section>
 
-<section id="about">
-  <h2 class="heading">About <span>DevOps Engineering</span></h2>
-  <div class="about">
-    DevOps is a combination of Development and Operations
-    that improves collaboration, automation, deployment speed
-    and software reliability.
+<section id="doctors">
+  <div class="heading">
+    <h2>Meet Our Specialists</h2>
+    <p>Professional care from dedicated medical teams.</p>
+  </div>
 
-    <br><br>
-    <b>Core DevOps Practices</b>
-    <br>
-    ✔ Continuous Integration<br>
-    ✔ Continuous Delivery and Deployment<br>
-    ✔ Infrastructure as Code<br>
-    ✔ Configuration Management<br>
-    ✔ Containerization and Orchestration<br>
-    ✔ Monitoring and Logging<br>
-    ✔ Cloud Computing and DevSecOps
+  <div class="doctors">
+    <div class="doctor">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600" alt="Doctor">
+      <h3>Dr. Rahul Sharma</h3>
+      <p>Cardiologist</p>
+    </div>
+
+    <div class="doctor">
+      <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600" alt="Doctor">
+      <h3>Dr. Priya Reddy</h3>
+      <p>Neurologist</p>
+    </div>
+
+    <div class="doctor">
+      <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600" alt="Doctor">
+      <h3>Dr. Arjun Kumar</h3>
+      <p>General Physician</p>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2 class="heading">💻 DevOps <span>Command Terminal</span></h2>
-  <div class="terminal">
-    <span>ashok@devops:~$</span> git --version<br>
-    git version 2.x<br>
-    <span>ashok@devops:~$</span> docker --version<br>
-    Docker version installed<br>
-    <span>ashok@devops:~$</span> kubectl version --client<br>
-    Kubernetes CLI ready<br>
-    <span>ashok@devops:~$</span> terraform --version<br>
-    Terraform installed<br>
-    <span>ashok@devops:~$</span> echo "Welcome to AshokDevops!"<br>
-    Welcome to AshokDevops! 🚀
+<section class="appointment" id="appointment">
+  <div class="heading">
+    <h2>Book Your Appointment</h2>
+    <p>Fill in your details to request a consultation.</p>
   </div>
+
+  <form id="appointmentForm">
+    <input type="text" placeholder="Patient Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <input type="tel" placeholder="Phone Number"
+           pattern="[0-9]{10}" maxlength="10" required>
+
+    <select required>
+      <option value="">Select Department</option>
+      <option>Cardiology</option>
+      <option>Neurology</option>
+      <option>Dental Care</option>
+      <option>Pediatrics</option>
+      <option>General Medicine</option>
+    </select>
+
+    <input type="date" id="date" required>
+    <textarea rows="4" placeholder="Describe your concern"></textarea>
+
+    <button class="btn" type="submit">Submit Appointment</button>
+  </form>
 </section>
 
-<section>
-  <h2 class="heading">🌟 DevOps <span>Learning Areas</span></h2>
-  <div class="cards">
-    <div class="card"><h3>Linux Administration</h3><p>Commands, users, permissions, networking, shell scripting and troubleshooting.</p></div>
-    <div class="card"><h3>Cloud Computing</h3><p>EC2, S3, IAM, VPC, Load Balancer, Auto Scaling and Route 53.</p></div>
-    <div class="card"><h3>CI/CD Automation</h3><p>GitHub integration, Jenkins jobs, Maven builds and automated deployments.</p></div>
-    <div class="card"><h3>Container Technology</h3><p>Docker images, containers, registries, Kubernetes pods and services.</p></div>
-    <div class="card"><h3>Infrastructure as Code</h3><p>Terraform provisioning, reusable configurations and infrastructure automation.</p></div>
-    <div class="card"><h3>Monitoring</h3><p>Metrics, dashboards, alerts, logs and application performance monitoring.</p></div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <h2 class="heading">Build. Automate. <span>Deploy.</span></h2>
-  <p>Welcome to the future of DevOps Engineering.</p>
-  <a href="#home" class="btn">Back to Top ↑</a>
+<section class="emergency">
+  <h2>🚨 Emergency Medical Assistance</h2>
+  <p>For emergencies, contact your local emergency services immediately.</p>
+  <p>India Emergency Number</p>
+  <a href="tel:112">112</a>
 </section>
 
 <footer>
-  <p>⚡ AshokDevops | DevOps Engineering Platform</p>
-  <p>Designed for Learning • Building • Automating • Deploying</p>
-  <p>© 2026 AshokDevops. All Rights Reserved.</p>
+  <div class="logo">AshokDevops Hospital 🏥</div>
+  <p>Quality Healthcare | Modern Technology | Patient Care</p>
+  <p>© 2026 AshokDevops Hospital. All Rights Reserved.</p>
+  <p>Designed with ❤️ for Better Healthcare</p>
 </footer>
 
 <script>
-function updateClock() {
-  const now = new Date();
-  document.getElementById("clock").textContent =
-    "⚡ Live System Time: " + now.toLocaleTimeString();
+function toggleMenu() {
+  document.getElementById("navbar").classList.toggle("active");
 }
-updateClock();
-setInterval(updateClock, 1000);
 
-document.querySelectorAll(".tool").forEach(tool => {
-  tool.addEventListener("click", () => {
-    const name = tool.querySelector("h3").textContent;
-    alert("Welcome to " + name + " | AshokDevops Learning Hub 🚀");
+document.querySelectorAll("#navbar a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navbar").classList.remove("active");
   });
 });
+
+document.getElementById("date").min =
+  new Date().toISOString().split("T")[0];
+
+document.getElementById("appointmentForm").addEventListener("submit",
+  function(event) {
+    event.preventDefault();
+    alert("Appointment request submitted successfully! Please contact the hospital to confirm your booking.");
+    this.reset();
+  }
+);
 </script>
 
 </body>
