@@ -1,111 +1,434 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DevOps Control Room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AshokDevops | Engineering World</title>
+
 <style>
-  :root { --bg:#050b1f; --blue:#2f6bff; --red:#ff3355; --text:#e8eeff; --mute:#8d9cc8; --ok:#35e08a; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:"Segoe UI",system-ui,sans-serif; color:var(--text); min-height:100vh; background:
-    radial-gradient(circle at 10% 0,#163a9c66,transparent 45%),
-    radial-gradient(circle at 90% 20%,#a3102f55,transparent 40%), var(--bg); }
-  .ticker { overflow:hidden; white-space:nowrap; padding:9px 0; font-size:.9rem;
-    background:linear-gradient(90deg,var(--red),#7a1a6b,var(--blue)); }
-  .track { display:inline-block; animation:scroll 25s linear infinite; }
-  .track span { padding:0 26px; }
-  @keyframes scroll { to { transform:translateX(-50%); } }
-  main { max-width:1100px; margin:auto; padding:28px 18px; }
-  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
-  h1 { font-size:clamp(1.6rem,5vw,2.6rem); }
-  .rocket { display:inline-block; animation:float 1.8s ease-in-out infinite; }
-  @keyframes float { 50% { transform:translateY(-10px); } }
-  .live { border:1px solid var(--ok); color:var(--ok); border-radius:99px; padding:6px 14px; }
-  .live i, .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--ok); margin-right:8px; animation:blink 1.4s infinite; }
-  @keyframes blink { 50% { opacity:.25; } }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
-  .panel { background:linear-gradient(160deg,#111e47e6,#0a1230e6); border:1px solid #ffffff1a;
-    border-radius:14px; padding:18px; box-shadow:0 18px 40px #0008, inset 0 1px #ffffff14; }
-  .wide { grid-column:1/-1; }
-  h2 { font-size:1.05rem; margin-bottom:14px; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
 
-  .pipe { display:flex; flex-wrap:wrap; gap:10px; }
-  .step { flex:1 1 130px; text-align:center; padding:14px 8px; border-radius:10px; background:#ffffff0a; }
-  .step b { display:block; margin:6px 0 10px; }
-  .emo { display:inline-block; font-size:2.2rem; animation:float 2s ease-in-out infinite; }
-  .spin { animation:spin 4s linear infinite; }
-  @keyframes spin { to { transform:rotate(360deg); } }
-  .bar { height:6px; border-radius:9px; background:#ffffff18; overflow:hidden; }
-  .bar u { display:block; height:100%; background:linear-gradient(90deg,var(--blue),var(--red));
-    transform-origin:left; transform:scaleX(0); animation:fill 8s infinite; }
-  @keyframes fill { 20%,95% { transform:scaleX(1); } 100% { transform:scaleX(0); } }
-  .step:nth-child(2) u { animation-delay:1.3s; } .step:nth-child(3) u { animation-delay:2.6s; }
-  .step:nth-child(4) u { animation-delay:3.9s; } .step:nth-child(5) u { animation-delay:5.2s; }
+body {
+  background: #061326;
+  color: white;
+  overflow-x: hidden;
+}
 
-  .term { font-family:Consolas,monospace; font-size:.83rem; line-height:1.9; background:#02050f; }
-  .dots { color:var(--red); letter-spacing:4px; margin-bottom:8px; }
-  .term p { overflow:hidden; white-space:nowrap; width:0; animation:type 12s steps(40) infinite; }
-  .term p:nth-of-type(2) { animation-delay:1.5s; } .term p:nth-of-type(3) { animation-delay:3s; }
-  .term p:nth-of-type(4) { animation-delay:4.5s; } .term p:nth-of-type(5) { animation-delay:6s; }
-  @keyframes type { 12%,100% { width:100%; } }
-  .ok { color:var(--ok); }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 18px 7%;
+  background: rgba(3,15,35,.95);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #164b85;
+}
 
-  .chart { display:flex; align-items:flex-end; gap:6px; height:150px; border-bottom:1px solid #ffffff30; }
-  .chart i { flex:1; height:100%; border-radius:4px 4px 0 0; transform-origin:bottom;
-    background:linear-gradient(var(--red),var(--blue)); animation:wave 2.4s ease-in-out infinite alternate; }
-  .chart i:nth-child(3n) { animation-delay:-.8s; } .chart i:nth-child(3n+1) { animation-delay:-1.7s; }
-  @keyframes wave { from { transform:scaleY(.25); } to { transform:scaleY(.9); } }
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #36a9ff;
+}
 
-  li { list-style:none; display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #ffffff12; }
-  li small { color:var(--mute); }
-  .warn .dot { background:var(--red); }
-  @media (prefers-reduced-motion:reduce) { * { animation:none !important; }
-    .term p { width:auto; white-space:normal; } .bar u { transform:none; } .chart i { transform:scaleY(.6); } .ticker { white-space:normal; } }
+.logo span { color: #ff4545; }
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover { color: #36a9ff; }
+
+.hero {
+  min-height: 570px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background:
+    radial-gradient(circle at 80% 40%, #123f78 0%, transparent 35%),
+    linear-gradient(120deg,#061326,#0a2850);
+}
+
+.hero-content { max-width: 650px; }
+
+.hero h1 {
+  font-size: clamp(42px,6vw,70px);
+  line-height: 1.15;
+}
+
+.hero h1 span { color: #36a9ff; }
+
+.hero p {
+  margin: 25px 0;
+  color: #b8cce5;
+  line-height: 1.8;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 25px;
+  background: #0879e8;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  margin: 5px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #ff4545;
+  transform: translateY(-5px);
+}
+
+.hero-art {
+  font-size: 130px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px #168cff);
+}
+
+@keyframes float {
+  50% { transform: translateY(-25px) rotate(5deg); }
+}
+
+section { padding: 75px 7%; }
+
+.heading {
+  text-align: center;
+  font-size: 35px;
+  margin-bottom: 40px;
+}
+
+.heading span { color: #36a9ff; }
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+  gap: 20px;
+}
+
+.tool {
+  background: linear-gradient(145deg,#102a4c,#07172d);
+  padding: 27px 15px;
+  text-align: center;
+  border: 1px solid #164b85;
+  border-radius: 14px;
+  transition: .4s;
+  cursor: pointer;
+}
+
+.tool:hover {
+  transform: translateY(-12px) scale(1.04);
+  border-color: #36a9ff;
+  box-shadow: 0 0 25px #0879e855;
+}
+
+.tool .emoji {
+  display: block;
+  font-size: 48px;
+  margin-bottom: 15px;
+  animation: bounce 2s infinite;
+}
+
+.tool:nth-child(even) .emoji {
+  animation-delay: .5s;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+.tool h3 { color: #42b4ff; }
+.tool p { color: #b9c9df; font-size: 13px; margin-top: 10px; }
+
+.pipeline {
+  background: #091d38;
+  border-radius: 15px;
+  padding: 35px 15px;
+  border: 1px solid #164b85;
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.step {
+  background: #102f55;
+  border: 1px solid #299aff;
+  padding: 18px;
+  min-width: 115px;
+  border-radius: 10px;
+  text-align: center;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  to { box-shadow: 0 0 18px #168cff; }
+}
+
+.arrow { color: #ff5555; font-size: 25px; }
+
+.about {
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+  color: #c1d1e6;
+  line-height: 1.9;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 25px;
+  background: #102746;
+  border-radius: 12px;
+  border-left: 4px solid #168cff;
+  transition: .3s;
+}
+
+.card:hover { transform: translateY(-8px); }
+.card h3 { color: #42b4ff; margin-bottom: 12px; }
+.card p { color: #bdcde0; line-height: 1.7; }
+
+.terminal {
+  background: #020a13;
+  border: 1px solid #1479c9;
+  border-radius: 12px;
+  padding: 25px;
+  color: #4bff9b;
+  max-width: 800px;
+  margin: auto;
+  line-height: 2;
+  box-shadow: 0 0 20px #168cff33;
+}
+
+.terminal span { color: #36a9ff; }
+
+.contact {
+  text-align: center;
+  background: linear-gradient(120deg,#0a2850,#061326);
+}
+
+footer {
+  background: #020a13;
+  text-align: center;
+  padding: 25px;
+  color: #8caacb;
+}
+
+.ticker {
+  overflow: hidden;
+  background: #0879e8;
+  padding: 13px;
+  white-space: nowrap;
+}
+
+.ticker div {
+  display: inline-block;
+  animation: ticker 24s linear infinite;
+}
+
+@keyframes ticker {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+
+#clock {
+  color: #42b4ff;
+  font-size: 13px;
+}
+
+@media(max-width:700px) {
+  header { flex-direction: column; gap: 15px; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  nav a { margin: 0; }
+  .hero { flex-direction: column; text-align: center; padding: 75px 6%; }
+  .hero-art { font-size: 95px; }
+}
 </style>
 </head>
-<body>
-<div class="ticker"><div class="track">
-  <span>🚀 v2.4.1 deployed to production</span><span>🐳 Image pushed to registry</span><span>☸️ 12 pods running</span><span>🧪 248 tests passed</span><span>⚠️ High memory on worker-3</span><span>🛡️ Security scan clean</span>
-  <span>🚀 v2.4.1 deployed to production</span><span>🐳 Image pushed to registry</span><span>☸️ 12 pods running</span><span>🧪 248 tests passed</span><span>⚠️ High memory on worker-3</span><span>🛡️ Security scan clean</span>
-</div></div>
 
-<main>
-  <header>
-    <h1><span class="rocket">🚀</span> DevOps Control Room</h1>
-    <div class="live"><i></i>Production is healthy</div>
-  </header>
-  <div class="grid">
-    <section class="panel wide">
-      <h2>Release pipeline</h2>
-      <div class="pipe">
-        <div class="step"><span class="emo">👨‍💻</span><b>Code</b><div class="bar"><u></u></div></div>
-        <div class="step"><span class="emo spin">⚙️</span><b>Build</b><div class="bar"><u></u></div></div>
-        <div class="step"><span class="emo">🧪</span><b>Test</b><div class="bar"><u></u></div></div>
-        <div class="step"><span class="emo">🚢</span><b>Deploy</b><div class="bar"><u></u></div></div>
-        <div class="step"><span class="emo">📡</span><b>Monitor</b><div class="bar"><u></u></div></div>
-      </div>
-    </section>
-    <section class="panel term">
-      <div class="dots">●●●</div>
-      <p>$ git push origin main</p>
-      <p>$ docker build -t app:2.4.1 .</p>
-      <p class="ok">✔ 248 tests passed</p>
-      <p>$ kubectl apply -f deploy.yaml</p>
-      <p class="ok">✔ rollout complete 🎉</p>
-    </section>
-    <section class="panel">
-      <h2>📈 CPU load</h2>
-      <div class="chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </section>
-    <section class="panel wide">
-      <h2>🖥️ Servers</h2>
-      <ul>
-        <li><span><span class="dot"></span>web-1</span><small>Mumbai, CPU 34%</small></li>
-        <li><span><span class="dot"></span>db-primary</span><small>Hyderabad, CPU 51%</small></li>
-        <li class="warn"><span><span class="dot"></span>worker-3</span><small>Singapore, memory 87%</small></li>
-      </ul>
-    </section>
+<body>
+
+<header>
+  <div class="logo">⚡ Ashok<span>Devops</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#tools">Tools</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="ticker">
+  <div>
+    🚀 DEVOPS ENGINEERING &nbsp; ⚙️ CI/CD AUTOMATION &nbsp;
+    ☁️ AWS CLOUD &nbsp; 🐳 DOCKER &nbsp; ☸️ KUBERNETES &nbsp;
+    🔥 JENKINS &nbsp; 📊 MONITORING &nbsp; 🚀 CONTINUOUS DEPLOYMENT
   </div>
-</main>
+</div>
+
+<div id="home" class="hero">
+  <div class="hero-content">
+    <h1>Welcome to <span>AshokDevops</span></h1>
+    <p>
+      Explore the world of DevOps Engineering.
+      Automate deployments, manage cloud infrastructure,
+      build CI/CD pipelines and transform development
+      into production with modern DevOps technologies.
+    </p>
+    <a href="#tools" class="btn">Explore DevOps Tools</a>
+    <a href="#pipeline" class="btn">View Workflow</a>
+    <p id="clock"></p>
+  </div>
+  <div class="hero-art">⚙️</div>
+</div>
+
+<section id="tools">
+  <h2 class="heading">🚀 DevOps <span>Tools & Technologies</span></h2>
+  <div class="tools">
+
+    <div class="tool"><span class="emoji">🐧</span><h3>Linux</h3><p>OS administration and shell scripting</p></div>
+    <div class="tool"><span class="emoji">🔀</span><h3>Git</h3><p>Version control and source management</p></div>
+    <div class="tool"><span class="emoji">🐙</span><h3>GitHub</h3><p>Repository and collaboration</p></div>
+    <div class="tool"><span class="emoji">☁️</span><h3>AWS</h3><p>Cloud infrastructure and services</p></div>
+    <div class="tool"><span class="emoji">🔧</span><h3>Jenkins</h3><p>CI/CD pipeline automation</p></div>
+    <div class="tool"><span class="emoji">📦</span><h3>Maven</h3><p>Build and dependency management</p></div>
+    <div class="tool"><span class="emoji">🐳</span><h3>Docker</h3><p>Containerization technology</p></div>
+    <div class="tool"><span class="emoji">☸️</span><h3>Kubernetes</h3><p>Container orchestration</p></div>
+    <div class="tool"><span class="emoji">🏗️</span><h3>Terraform</h3><p>Infrastructure as Code</p></div>
+    <div class="tool"><span class="emoji">📊</span><h3>Prometheus</h3><p>Monitoring and metrics</p></div>
+    <div class="tool"><span class="emoji">📈</span><h3>Grafana</h3><p>Dashboards and visualization</p></div>
+    <div class="tool"><span class="emoji">🔍</span><h3>SonarQube</h3><p>Code quality analysis</p></div>
+    <div class="tool"><span class="emoji">🗂️</span><h3>JFrog</h3><p>Artifact management</p></div>
+    <div class="tool"><span class="emoji">🌐</span><h3>Apache</h3><p>Web server deployment</p></div>
+    <div class="tool"><span class="emoji">🔒</span><h3>Security</h3><p>DevSecOps practices</p></div>
+    <div class="tool"><span class="emoji">📜</span><h3>Ansible</h3><p>Configuration automation</p></div>
+
+  </div>
+</section>
+
+<section id="pipeline">
+  <h2 class="heading">⚡ CI/CD <span>Pipeline Workflow</span></h2>
+  <div class="pipeline">
+    <div class="flow">
+      <div class="step">👨‍💻<br>Developer</div>
+      <div class="arrow">➜</div>
+      <div class="step">🐙<br>GitHub</div>
+      <div class="arrow">➜</div>
+      <div class="step">🔧<br>Jenkins</div>
+      <div class="arrow">➜</div>
+      <div class="step">📦<br>Maven</div>
+      <div class="arrow">➜</div>
+      <div class="step">🔍<br>SonarQube</div>
+      <div class="arrow">➜</div>
+      <div class="step">🐳<br>Docker</div>
+      <div class="arrow">➜</div>
+      <div class="step">☸️<br>Kubernetes</div>
+      <div class="arrow">➜</div>
+      <div class="step">🚀<br>Production</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="heading">About <span>DevOps Engineering</span></h2>
+  <div class="about">
+    DevOps is a combination of Development and Operations
+    that improves collaboration, automation, deployment speed
+    and software reliability.
+
+    <br><br>
+    <b>Core DevOps Practices</b>
+    <br>
+    ✔ Continuous Integration<br>
+    ✔ Continuous Delivery and Deployment<br>
+    ✔ Infrastructure as Code<br>
+    ✔ Configuration Management<br>
+    ✔ Containerization and Orchestration<br>
+    ✔ Monitoring and Logging<br>
+    ✔ Cloud Computing and DevSecOps
+  </div>
+</section>
+
+<section>
+  <h2 class="heading">💻 DevOps <span>Command Terminal</span></h2>
+  <div class="terminal">
+    <span>ashok@devops:~$</span> git --version<br>
+    git version 2.x<br>
+    <span>ashok@devops:~$</span> docker --version<br>
+    Docker version installed<br>
+    <span>ashok@devops:~$</span> kubectl version --client<br>
+    Kubernetes CLI ready<br>
+    <span>ashok@devops:~$</span> terraform --version<br>
+    Terraform installed<br>
+    <span>ashok@devops:~$</span> echo "Welcome to AshokDevops!"<br>
+    Welcome to AshokDevops! 🚀
+  </div>
+</section>
+
+<section>
+  <h2 class="heading">🌟 DevOps <span>Learning Areas</span></h2>
+  <div class="cards">
+    <div class="card"><h3>Linux Administration</h3><p>Commands, users, permissions, networking, shell scripting and troubleshooting.</p></div>
+    <div class="card"><h3>Cloud Computing</h3><p>EC2, S3, IAM, VPC, Load Balancer, Auto Scaling and Route 53.</p></div>
+    <div class="card"><h3>CI/CD Automation</h3><p>GitHub integration, Jenkins jobs, Maven builds and automated deployments.</p></div>
+    <div class="card"><h3>Container Technology</h3><p>Docker images, containers, registries, Kubernetes pods and services.</p></div>
+    <div class="card"><h3>Infrastructure as Code</h3><p>Terraform provisioning, reusable configurations and infrastructure automation.</p></div>
+    <div class="card"><h3>Monitoring</h3><p>Metrics, dashboards, alerts, logs and application performance monitoring.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="heading">Build. Automate. <span>Deploy.</span></h2>
+  <p>Welcome to the future of DevOps Engineering.</p>
+  <a href="#home" class="btn">Back to Top ↑</a>
+</section>
+
+<footer>
+  <p>⚡ AshokDevops | DevOps Engineering Platform</p>
+  <p>Designed for Learning • Building • Automating • Deploying</p>
+  <p>© 2026 AshokDevops. All Rights Reserved.</p>
+</footer>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    "⚡ Live System Time: " + now.toLocaleTimeString();
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+document.querySelectorAll(".tool").forEach(tool => {
+  tool.addEventListener("click", () => {
+    const name = tool.querySelector("h3").textContent;
+    alert("Welcome to " + name + " | AshokDevops Learning Hub 🚀");
+  });
+});
+</script>
+
 </body>
 </html>
