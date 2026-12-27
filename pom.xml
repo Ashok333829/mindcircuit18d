@@ -17,14 +17,14 @@
 	<distributionManagement>
 		 <snapshotRepository>
 		    <id>NexusRepo</id>
-		    <url>http://18.204.207.213:8081/repository/Ashok-snapsort/</url>
+		    <url>http://ec2-54-235-10-60.compute-1.amazonaws.com:8081/repository/Ashok-repo-release/</url>
 		 </snapshotRepository>
 		
 		<repository>
 		    <id>NexusRepo</id>
-		    <url>http://18.204.207.213:8081/repository/Ashok-repo-release/</url>
+		    <url>http://ec2-54-235-10-60.compute-1.amazonaws.com:8081/repository/Ashok-repo-snapsort/</url>
 		</repository>
-  	</distributionManagement>
+   </distributionManagement>
     
     <build>
         <plugins>
