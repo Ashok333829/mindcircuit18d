@@ -17,12 +17,12 @@
 	<distributionManagement>
 		 <snapshotRepository>
 		    <id>NexusRepo</id>
-		    <url>http://34.201.119.102:8081/repository/batch16d-repo-snapshot/</url>
+		    <url>http://18.204.207.213:8081/repository/Ashok-snapsort/</url>
 		 </snapshotRepository>
 		
 		<repository>
 		    <id>NexusRepo</id>
-		    <url>http://34.201.119.102:8081/repository/batch16d-repo-release/</url>
+		    <url>http://18.204.207.213:8081/repository/Ashok-repo-release/</url>
 		</repository>
   	</distributionManagement>
     
