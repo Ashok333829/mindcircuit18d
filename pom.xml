@@ -13,18 +13,18 @@
 		<sonar.host.url>http://3.83.18.215:9000/</sonar.host.url>
 
 	</properties>
-
+  
 	<distributionManagement>
 		 <snapshotRepository>
 		    <id>NexusRepo</id>
-		    <url>http://35.153.175.46:8081/repository/ashok-repo-release/</url>
+		    <url>http://35.153.175.46:8081/repository/ashok-repo-snapsort/</url>
 		 </snapshotRepository>
 		
 		<repository>
 		    <id>NexusRepo</id>
-		    <url>http://35.153.175.46:8081/repository/ashok-repo-snapsort/</url>
+		    <url>http://35.153.175.46:8081/repository/ashok-repo-release/</url>
 		</repository>
-   </distributionManagement>
+    </distributionManagement>
     
     <build>
         <plugins>
