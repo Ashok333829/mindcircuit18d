@@ -14,15 +14,15 @@
 
 	</properties>
   
-	<distributionManagement>
+	 <distributionManagement>
 		 <snapshotRepository>
 		    <id>NexusRepo</id>
-		    <url>http://35.153.175.46:8081/repository/ashok-repo-snapsort/</url>
+		    <url>http://ec2-52-91-74-137.compute-1.amazonaws.com:8081/repository/ashok-repo-snapshot/</url>
 		 </snapshotRepository>
 		
 		<repository>
 		    <id>NexusRepo</id>
-		    <url>http://35.153.175.46:8081/repository/ashok-repo-release/</url>
+		    <url>http://ec2-52-91-74-137.compute-1.amazonaws.com:8081/repository/ashok-repo-Release/</url>
 		</repository>
     </distributionManagement>
     
