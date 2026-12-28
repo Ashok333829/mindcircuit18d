@@ -4,359 +4,375 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AshokDevops | Login & Signup</title>
+<title>AshokDevOps World</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
 }
 
 body {
-    min-height: 100vh;
+    background: #071426;
+    color: white;
+}
+
+header {
+    padding: 22px 8%;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    overflow: hidden;
-    background: linear-gradient(135deg, #080d35, #172b70, #501a80);
-    background-size: 300% 300%;
-    animation: gradient 8s ease infinite;
-}
-
-@keyframes gradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-.circle {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.08);
-    animation: float 7s infinite ease-in-out;
-}
-
-.circle.one {
-    width: 220px;
-    height: 220px;
-    top: 5%;
-    left: 10%;
-}
-
-.circle.two {
-    width: 150px;
-    height: 150px;
-    bottom: 5%;
-    right: 12%;
-    animation-delay: 2s;
-}
-
-.circle.three {
-    width: 90px;
-    height: 90px;
-    bottom: 20%;
-    left: 15%;
-    animation-delay: 3s;
-}
-
-@keyframes float {
-    0%,100% { transform: translateY(0) rotate(0); }
-    50% { transform: translateY(-35px) rotate(180deg); }
-}
-
-.container {
-    position: relative;
-    width: 390px;
-    max-width: 92%;
-    padding: 35px;
-    background: rgba(255,255,255,0.12);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 22px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
-    animation: appear 1s ease;
-    z-index: 2;
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
+    background: #0b1c32;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .logo {
-    text-align: center;
-    font-size: 27px;
+    color: #00d4ff;
+    font-size: 25px;
     font-weight: bold;
-    color: #fff;
-    margin-bottom: 8px;
 }
 
-.logo span {
-    color: #42e8ff;
-}
-
-.subtitle {
-    text-align: center;
-    color: #d4d9ff;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
-.tabs {
-    display: flex;
-    background: rgba(0,0,0,0.2);
-    padding: 5px;
-    border-radius: 10px;
-    margin-bottom: 25px;
-}
-
-.tabs button {
-    width: 50%;
-    border: none;
-    padding: 11px;
-    cursor: pointer;
+nav a {
     color: white;
-    background: transparent;
-    border-radius: 8px;
-    font-size: 15px;
-    transition: 0.3s;
-}
-
-.tabs button.active {
-    background: linear-gradient(90deg, #00c6ff, #7655ff);
-    box-shadow: 0 4px 15px rgba(0,198,255,0.3);
-}
-
-.form {
-    display: none;
-    animation: slide 0.5s ease;
-}
-
-.form.active {
-    display: block;
-}
-
-@keyframes slide {
-    from { opacity: 0; transform: translateX(20px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-.input-box {
-    margin-bottom: 17px;
-}
-
-.input-box label {
-    display: block;
-    color: white;
-    margin-bottom: 7px;
-    font-size: 13px;
-}
-
-.input-box input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 9px;
-    outline: none;
-    background: rgba(255,255,255,0.1);
-    color: white;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.input-box input::placeholder {
-    color: #c7c9e7;
-}
-
-.input-box input:focus {
-    border-color: #42e8ff;
-    box-shadow: 0 0 12px rgba(66,232,255,0.3);
-}
-
-.password-wrap {
-    position: relative;
-}
-
-.password-wrap input {
-    padding-right: 55px;
-}
-
-.toggle {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #42e8ff;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.options {
-    display: flex;
-    justify-content: space-between;
-    color: white;
-    font-size: 12px;
-    margin: 5px 0 20px;
-}
-
-.options a {
-    color: #42e8ff;
     text-decoration: none;
+    margin-left: 22px;
+    transition: .3s;
 }
 
-.submit-btn {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 9px;
-    background: linear-gradient(90deg,#00c6ff,#7655ff);
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
+nav a:hover {
+    color: #00d4ff;
 }
 
-.submit-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,198,255,0.4);
-}
-
-.footer {
-    color: #d4d9ff;
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    font-size: 12px;
-    margin-top: 22px;
+    padding: 40px 20px;
+    background: radial-gradient(circle, #123d66, #071426 70%);
 }
 
-.footer span {
-    color: #42e8ff;
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin-bottom: 20px;
+    animation: float 3s infinite ease-in-out;
 }
 
-@media(max-width:480px) {
-    .container { padding: 25px 20px; }
+.hero h1 span {
+    color: #00d4ff;
+}
+
+.hero p {
+    color: #c5d5e7;
+    font-size: 18px;
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 28px;
+    background: #00bfff;
+    color: #071426;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: scale(1.07);
+}
+
+.ticker {
+    background: #00bfff;
+    color: #071426;
+    overflow: hidden;
+    padding: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.ticker span {
+    display: inline-block;
+    animation: ticker 22s linear infinite;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.heading {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+    color: #00d4ff;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #102641;
+    border: 1px solid #17476a;
+    padding: 28px 15px;
+    border-radius: 12px;
+    text-align: center;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #00d4ff;
+    box-shadow: 0 8px 25px #00bfff33;
+}
+
+.card .emoji {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #00d4ff;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #bdcbdc;
+    line-height: 1.5;
+}
+
+.about {
+    text-align: center;
+    background: #0b1c32;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    color: #c5d5e7;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.project {
+    background: #102641;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 4px solid #00d4ff;
+}
+
+.project h3 {
+    color: #00d4ff;
+    margin-bottom: 12px;
+}
+
+.project p {
+    color: #c5d5e7;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #030b16;
+    color: #9eb4ca;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes ticker {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="circle one"></div>
-<div class="circle two"></div>
-<div class="circle three"></div>
+<header>
+    <div class="logo">⚡ AshokDevOps</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#tools">Tools</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+    </nav>
+</header>
 
-<div class="container">
-
-    <div class="logo">Ashok<span>Devops</span></div>
-    <p class="subtitle">Welcome! Access your account securely.</p>
-
-    <div class="tabs">
-        <button class="active" onclick="showForm('login',this)">Sign In</button>
-        <button onclick="showForm('signup',this)">Sign Up</button>
-    </div>
-
-    <!-- SIGN IN -->
-    <form class="form active" id="login" onsubmit="handleSubmit(event,'Sign In')">
-
-        <div class="input-box">
-            <label>Email Address</label>
-            <input type="email" placeholder="Enter your email" required>
-        </div>
-
-        <div class="input-box">
-            <label>Password</label>
-            <div class="password-wrap">
-                <input type="password" id="loginPass" placeholder="Enter password" required minlength="6">
-                <span class="toggle" onclick="togglePassword('loginPass',this)">SHOW</span>
-            </div>
-        </div>
-
-        <div class="options">
-            <label><input type="checkbox"> Remember me</label>
-            <a href="#" onclick="alert('Please contact the administrator to reset your password.')">Forgot Password?</a>
-        </div>
-
-        <button class="submit-btn" type="submit">Sign In →</button>
-    </form>
-
-    <!-- SIGN UP -->
-    <form class="form" id="signup" onsubmit="handleSubmit(event,'Sign Up')">
-
-        <div class="input-box">
-            <label>Full Name</label>
-            <input type="text" placeholder="Enter your name" required>
-        </div>
-
-        <div class="input-box">
-            <label>Email Address</label>
-            <input type="email" placeholder="Enter your email" required>
-        </div>
-
-        <div class="input-box">
-            <label>Password</label>
-            <div class="password-wrap">
-                <input type="password" id="signupPass" placeholder="Create password" minlength="6" required>
-                <span class="toggle" onclick="togglePassword('signupPass',this)">SHOW</span>
-            </div>
-        </div>
-
-        <div class="input-box">
-            <label>Confirm Password</label>
-            <input type="password" id="confirmPass" placeholder="Confirm password" minlength="6" required>
-        </div>
-
-        <button class="submit-btn" type="submit">Create Account →</button>
-    </form>
-
-    <div class="footer">
-        © 2026 <span>AshokDevops</span> | All Rights Reserved
-    </div>
-
+<div class="hero" id="home">
+    <h1>Welcome to <span>AshokDevOps</span></h1>
+    <p>
+        Explore the world of DevOps Engineering.
+        Learn Cloud Computing, Automation, CI/CD,
+        Containerization and Modern Deployment Technologies.
+    </p>
+    <a href="#tools" class="btn">Explore Technologies →</a>
 </div>
 
+<div class="ticker">
+    <span>
+    🚀 AWS CLOUD &nbsp; | &nbsp; 🐳 DOCKER &nbsp; |
+    ☸️ KUBERNETES &nbsp; | &nbsp; 🔧 JENKINS &nbsp; |
+    🐧 LINUX &nbsp; | &nbsp; 🌍 TERRAFORM &nbsp; |
+    🔥 GIT & GITHUB &nbsp; | &nbsp; 📦 MAVEN
+    </span>
+</div>
+
+<section id="tools">
+    <h2 class="heading">⚙️ DevOps Technologies</h2>
+
+    <div class="tools">
+
+        <div class="card">
+            <div class="emoji">☁️</div>
+            <h3>AWS</h3>
+            <p>Cloud infrastructure, EC2, S3, VPC and Load Balancers.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🐳</div>
+            <h3>Docker</h3>
+            <p>Containerization and application management.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">☸️</div>
+            <h3>Kubernetes</h3>
+            <p>Container orchestration and scaling.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🔧</div>
+            <h3>Jenkins</h3>
+            <p>Continuous Integration and Deployment.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🐧</div>
+            <h3>Linux</h3>
+            <p>Server administration and shell scripting.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌍</div>
+            <h3>Terraform</h3>
+            <p>Infrastructure as Code automation.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🔀</div>
+            <h3>Git & GitHub</h3>
+            <p>Version control and collaboration.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📦</div>
+            <h3>Maven</h3>
+            <p>Build automation and dependency management.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="heading">About DevOps Engineering</h2>
+    <p>
+        DevOps is a modern software engineering approach that
+        combines Development and Operations. It helps teams
+        automate workflows, improve collaboration, accelerate
+        software delivery and maintain reliable applications.
+        Explore technologies and understand real-world DevOps
+        implementation through practical projects.
+    </p>
+</section>
+
+<section id="projects">
+    <h2 class="heading">🚀 Real-Time Projects</h2>
+
+    <div class="projects">
+
+        <div class="project">
+            <h3>AWS Web Deployment</h3>
+            <p>Deploy static websites using EC2, Apache HTTPD,
+            Git and AWS cloud infrastructure.</p>
+        </div>
+
+        <div class="project">
+            <h3>Jenkins CI/CD Pipeline</h3>
+            <p>Automate source code builds and application
+            deployment using Jenkins and Maven.</p>
+        </div>
+
+        <div class="project">
+            <h3>Docker Application</h3>
+            <p>Build Docker images, create containers and
+            manage application environments.</p>
+        </div>
+
+        <div class="project">
+            <h3>Terraform Infrastructure</h3>
+            <p>Automate AWS infrastructure provisioning
+            using Terraform configuration files.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>⚡ AshokDevOps World | Learn • Build • Automate • Deploy</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
 <script>
-function showForm(formId, button) {
-    document.querySelectorAll('.form').forEach(form => {
-        form.classList.remove('active');
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function() {
+        console.log('Navigating to ' + this.getAttribute('href'));
     });
+});
 
-    document.querySelectorAll('.tabs button').forEach(btn => {
-        btn.classList.remove('active');
+const cards = document.querySelectorAll('.card');
+
+cards.forEach(card => {
+    card.addEventListener('click', () => {
+        card.style.background = '#16446a';
+        setTimeout(() => {
+            card.style.background = '#102641';
+        }, 500);
     });
-
-    document.getElementById(formId).classList.add('active');
-    button.classList.add('active');
-}
-
-function togglePassword(id, element) {
-    const input = document.getElementById(id);
-
-    if (input.type === "password") {
-        input.type = "text";
-        element.textContent = "HIDE";
-    } else {
-        input.type = "password";
-        element.textContent = "SHOW";
-    }
-}
-
-function handleSubmit(event, type) {
-    event.preventDefault();
-
-    if (type === "Sign Up") {
-        const password = document.getElementById("signupPass").value;
-        const confirm = document.getElementById("confirmPass").value;
-
-        if (password !== confirm) {
-            alert("Passwords do not match!");
-            return;
-        }
-    }
-
-    alert(type + " form submitted successfully! Demo only.");
-}
+});
 </script>
 
 </body>
