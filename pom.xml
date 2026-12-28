@@ -4,8 +4,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>Ashokdevops_vc</artifactId>
-    <version>1.3.0</version>
+    <artifactId>Ashokdevops_Ac</artifactId>
+    <version>1.6.0</version>
     <packaging>war</packaging>
 
 	<properties>
